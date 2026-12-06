@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, LINKS } from '../consts';
+import { projects } from '../data/projects';
+import { getAllWriting } from '../lib/posts';
+
+const featured = projects.filter((p) => p.featured);
+const recent = (await getAllWriting()).slice(0, 5);
+const links = [
+  ['GitHub', LINKS.github],
+  ['LinkedIn', LINKS.linkedin],
+  ['Hugging Face', LINKS.huggingface],
+  ['npm', LINKS.npm],
+  ['Email', LINKS.email && `mailto:${LINKS.email}`],
+].filter(([, href]) => href);
+---
+
+<Base>
+  <section class="hero">
+    <h1>Hi, I'm {SITE.name}.</h1>
+    <p class="lede">{SITE.headline}</p>
+    <p>
+      I've spent 15+ years as a software engineer building production systems on .NET and the web.
+      These days I build developer tools for AI coding agents: maps of how services connect,
+      traces agents can read, and ways to measure what agent work really costs.
+      I'm based in {SITE.location}.
+    </p>
+    <ul class="links">
+      <li><a href="/resume/">Resume</a></li>
+      {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </section>
+
+  <div class="section-head">
+    <h2>Featured projects</h2>
+    <a href="/projects/">All projects →</a>
+  </div>
+  <div class="cards">
+    {featured.map((p) => <ProjectCard project={p} />)}
+  </div>
+
+  <div class="section-head">
+    <h2>Recent writing</h2>
+    <span><a href="/blog/">Blog</a> · <a href="/articles/">Articles</a></span>
+  </div>
+  <PostList entries={recent} showKind empty="Posts and articles will appear here." />
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import { LINKS } from '../consts';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+
+<Base title="Projects" description="Open-source projects by Senthil Sekar: AI agent tooling, observability and .NET.">
+  <h1>Projects</h1>
+  <p class="muted">Open-source work, newest focus first. Everything is on <a href={LINKS.github}>GitHub</a>.</p>
+
+  <h2>AI agent tooling</h2>
+  <div class="cards">{featured.map((p) => <ProjectCard project={p} />)}</div>
+
+  <h2>More projects and samples</h2>
+  <div class="cards">{others.map((p) => <ProjectCard project={p} />)}</div>
+</Base>
