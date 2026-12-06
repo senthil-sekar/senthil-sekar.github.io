@@ -5,7 +5,7 @@ import { formatDate, type Entry } from '../lib/posts';
 interface Props { entry: Entry }
 const { entry } = Astro.props;
 const { title, description, date, updated, tags, draft } = entry.data;
-const back = entry.collection === 'blog' ? { href: '/blog/', label: 'All blog posts' } : { href: '/articles/', label: 'All articles' };
+const back = { href: '/blog/', label: 'All blog posts' };
 ---
 
 <Base title={title} description={description} type="article">

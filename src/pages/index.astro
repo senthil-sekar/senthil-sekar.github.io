@@ -4,10 +4,10 @@ import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { SITE, LINKS } from '../consts';
 import { projects } from '../data/projects';
-import { getAllWriting } from '../lib/posts';
+import { getPosts } from '../lib/posts';
 
 const featured = projects.filter((p) => p.featured);
-const recent = (await getAllWriting()).slice(0, 5);
+const recent = (await getPosts()).slice(0, 5);
 const links = [
   ['GitHub', LINKS.github],
   ['LinkedIn', LINKS.linkedin],
@@ -44,8 +44,8 @@ const links = [
   </div>
 
   <div class="section-head">
-    <h2>Recent writing</h2>
-    <span><a href="/blog/">Blog</a> · <a href="/articles/">Articles</a></span>
+    <h2>Recent posts</h2>
+    <a href="/blog/">All posts →</a>
   </div>
-  <PostList entries={recent} showKind empty="Posts and articles will appear here." />
+  <PostList entries={recent} empty="Blog posts will appear here." />
 </Base>

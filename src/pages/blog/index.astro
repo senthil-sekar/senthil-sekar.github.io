@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
 
-const posts = await getPosts('blog');
+const posts = await getPosts();
 ---
 
 <Base title="Blog" description="Blog posts by Senthil Sekar.">
   <h1>Blog</h1>
-  <p class="muted">Notes, updates and opinions. For longer technical write-ups, see <a href="/articles/">Articles</a>.</p>
+  <p class="muted">Notes, technical write-ups and lessons learned.</p>
   <PostList entries={posts} empty="No blog posts yet." />
 </Base>

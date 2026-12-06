@@ -14,7 +14,6 @@ export const NAV = [
   { href: '/resume/', label: 'Resume' },
   { href: '/projects/', label: 'Projects' },
   { href: '/blog/', label: 'Blog' },
-  { href: '/articles/', label: 'Articles' },
 ];
 
 // Contact links shown in the header of the home page, the resume and the footer.
