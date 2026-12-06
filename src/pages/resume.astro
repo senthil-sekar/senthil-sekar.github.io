@@ -1,23 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, LINKS } from '../consts';
-import { summary, experience, skills, education, certifications, resumePdf } from '../data/resume';
+import { title, summary, experience, skills, education, certifications, resumePdf } from '../data/resume';
 import { projects } from '../data/projects';
 
 const featured = projects.filter((p) => p.featured);
 const contact = [
   LINKS.email && { label: LINKS.email, href: `mailto:${LINKS.email}` },
-  LINKS.linkedin && { label: 'LinkedIn', href: LINKS.linkedin },
+  LINKS.linkedin && { label: LINKS.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: LINKS.linkedin },
   { label: 'github.com/senthil-sekar', href: LINKS.github },
   { label: 'senthil-sekar.github.io', href: 'https://senthil-sekar.github.io' },
 ].filter(Boolean) as { label: string; href: string }[];
-const t = (s: string) => s.startsWith('TODO');
+
+// Escape the text, then turn **lead phrase** into bold.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s: string) => escape(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 ---
 
-<Base title="Resume" description={`Resume of ${SITE.name}: ${summary}`}>
+<Base title="Resume" description={`Resume of ${SITE.name}, ${title}. ${summary}`}>
   <header>
     <h1>{SITE.name}</h1>
-    <p class="muted" style="margin:0">Software Engineer · {SITE.location}</p>
+    <p class="muted" style="margin:0">{title}</p>
+    <p class="muted small" style="margin:0.2rem 0 0">{SITE.location}</p>
     <p class="small" style="margin:0.4rem 0 0">
       {contact.map((c, i) => <>{i > 0 && ' · '}<a href={c.href}>{c.label}</a></>)}
     </p>
@@ -34,11 +38,15 @@ const t = (s: string) => s.startsWith('TODO');
   {experience.map((job) => (
     <section class="job">
       <div class="job-head">
-        <h3><span class:list={{ todo: t(job.role) }}>{job.role}</span> · <span class:list={{ todo: t(job.company) }}>{job.company}</span></h3>
-        <span class="muted small"><span class:list={{ todo: t(job.start) }}>{job.start}</span> – <span class:list={{ todo: t(job.end) }}>{job.end}</span></span>
+        <h3>{job.role} · {job.company}</h3>
+        <span class="muted small">{job.start} – {job.end}</span>
       </div>
       {job.location && <div class="muted small">{job.location}</div>}
-      <ul>{job.highlights.map((h) => <li><span class:list={{ todo: t(h) }}>{h}</span></li>)}</ul>
+      {job.context && <p class="job-context">{job.context}</p>}
+      <ul>
+        {job.highlights.map((h) => <li set:html={rich(h)} />)}
+        {job.stack && <li class="stack"><strong>Stack:</strong> {job.stack}</li>}
+      </ul>
     </section>
   ))}
 
@@ -54,18 +62,13 @@ const t = (s: string) => s.startsWith('TODO');
 
   <h2>Education</h2>
   <ul>
-    {education.map((e) => (
-      <li>
-        <span class:list={{ todo: t(e.degree) }}>{e.degree}</span>, <span class:list={{ todo: t(e.school) }}>{e.school}</span>
-        {e.year && <span class="muted"> · <span class:list={{ todo: t(e.year) }}>{e.year}</span></span>}
-      </li>
-    ))}
+    {education.map((e) => <li><strong>{e.degree}</strong>, {e.school}{e.year && <span class="muted"> · {e.year}</span>}</li>)}
   </ul>
 
   {certifications.length > 0 && (
     <>
       <h2>Certifications</h2>
-      <ul>{certifications.map((c) => <li>{c.name}, {c.issuer}{c.year && ` · ${c.year}`}</li>)}</ul>
+      <ul>{certifications.map((c) => <li>{c.issuer}: {c.name}{c.year && ` · ${c.year}`}</li>)}</ul>
     </>
   )}
 </Base>

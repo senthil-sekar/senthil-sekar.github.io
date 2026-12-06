@@ -156,3 +156,9 @@ main { padding: 2.5rem 0 4rem; }
   h2 { margin-top: 1.25rem; }
   .job { break-inside: avoid; }
 }
+
+/* Resume: job context line and stack line */
+.job-context { margin: 0.35rem 0 0; font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.job li.stack { list-style: none; margin-left: -1.2rem; margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.job li.stack strong { color: var(--text); font-weight: 600; }
+.skills { grid-template-columns: 12rem 1fr; }

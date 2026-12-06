@@ -2,11 +2,11 @@
 
 export const SITE = {
   name: 'Senthil Sekar',
-  title: 'Senthil Sekar · Software Engineer',
+  title: 'Senthil Sekar · Staff Software Engineer',
   description:
-    'Senthil Sekar is a software engineer with 15+ years of experience, building developer tools for AI agents, observability and .NET systems.',
-  headline: 'Software engineer building tools that help AI agents understand real systems.',
-  location: 'Washington DC, USA',
+    'Senthil Sekar is a staff software engineer with 15+ years building enterprise-scale distributed systems, working where platform architecture meets applied AI.',
+  headline: 'Staff software engineer working where platform architecture meets applied AI.',
+  location: 'Washington, DC',
 };
 
 export const NAV = [
@@ -21,7 +21,7 @@ export const NAV = [
 // Leave a value empty ('') to hide that link.
 export const LINKS = {
   github: 'https://github.com/senthil-sekar',
-  linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
+  linkedin: 'https://www.linkedin.com/in/senthilsekar',
   huggingface: 'https://huggingface.co/ssekar',
   npm: 'https://www.npmjs.com/~senthil-sekar',
   email: '', // e.g. 'you@example.com' (it will be public)
