@@ -9,10 +9,13 @@ const others = projects.filter((p) => !p.featured);
 ---
 
 <Base title="Projects" description="Open-source projects by Senthil Sekar: AI agent tooling, observability and .NET.">
-  <h1>Projects</h1>
-  <p class="muted">Open-source work, newest focus first. Everything is on <a href={LINKS.github}>GitHub</a>.</p>
+  <header class="page-head">
+    <span class="eyebrow">Open source</span>
+    <h1>Projects</h1>
+    <p>Open-source work, newest focus first. Everything is on <a href={LINKS.github}>GitHub</a>.</p>
+  </header>
 
-  <h2>AI agent tooling</h2>
+  <h2 style="margin-top:0">AI agent tooling</h2>
   <div class="cards">{featured.map((p) => <ProjectCard project={p} />)}</div>
 
   <h2>More projects and samples</h2>

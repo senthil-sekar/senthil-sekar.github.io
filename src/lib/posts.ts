@@ -16,3 +16,9 @@ export function postHref(entry: Entry): string {
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
+
+/** Rough reading time in minutes, at about 230 words a minute. */
+export function readingTime(entry: Entry): number {
+  const words = (entry.body ?? '').replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230));
+}

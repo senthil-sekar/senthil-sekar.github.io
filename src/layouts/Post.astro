@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { formatDate, type Entry } from '../lib/posts';
+import { formatDate, readingTime, type Entry } from '../lib/posts';
 
 interface Props { entry: Entry }
 const { entry } = Astro.props;
@@ -10,15 +10,18 @@ const back = { href: '/blog/', label: 'All blog posts' };
 
 <Base title={title} description={description} type="article">
   <article>
-    <header>
-      <p class="small"><a href={back.href}>← {back.label}</a></p>
+    <header class="article-head">
+      <a class="back" href={back.href}>← {back.label}</a>
       <h1>{title}</h1>
+      {description && <p class="description">{description}</p>}
       <div class="post-meta">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        {updated && <span>· Updated {formatDate(updated)}</span>}
+        <span class="sep">·</span>
+        <span>{readingTime(entry)} min read</span>
+        {updated && <><span class="sep">·</span><span>Updated {formatDate(updated)}</span></>}
         {draft && <span class="pill draft">Draft: not published</span>}
       </div>
-      {tags.length > 0 && <ul class="tags" style="margin-top:0.75rem">{tags.map((t) => <li>{t}</li>)}</ul>}
+      {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
     </header>
     <div class="prose">
       <slot />

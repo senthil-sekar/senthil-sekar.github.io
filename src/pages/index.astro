@@ -7,6 +7,12 @@ import { projects } from '../data/projects';
 import { getPosts } from '../lib/posts';
 
 const featured = projects.filter((p) => p.featured);
+const stats = [
+  ['15+', 'years in distributed systems'],
+  ['31+', 'states on the platform I lead'],
+  ['50+', 'AI agent skills shipped'],
+  [String(projects.length), 'open-source projects'],
+];
 const recent = (await getPosts()).slice(0, 5);
 const links = [
   ['GitHub', LINKS.github],
@@ -19,24 +25,29 @@ const links = [
 
 <Base>
   <section class="hero">
-    <h1>Hi, I'm {SITE.name}.</h1>
-    <p class="lede">{SITE.headline}</p>
-    <p>
-      I've spent 15+ years building enterprise-scale distributed systems. As a Staff Engineer at GEICO,
-      I'm the tech lead behind a low-code insurance product platform used across 31+ states: a microservice mesh,
-      a DSL-to-C# code generator, durable workflows, and a production LLM agent platform.
-      On the side I build open-source developer tools for AI coding agents: maps of how services connect,
-      traces agents can read, and ways to measure what agent work really costs.
-      I'm based in {SITE.location}.
+    <p class="status reveal"><span class="dot" aria-hidden="true"></span>Staff Engineer at GEICO · {SITE.location}</p>
+    <h1 class="reveal reveal-2">Hi, I'm <span class="grad">{SITE.name}</span>.</h1>
+    <p class="lede reveal reveal-2">{SITE.headline}</p>
+    <p class="bio reveal reveal-3">
+      For 15+ years I've built enterprise-scale distributed systems. Today I'm the tech lead behind a low-code
+      insurance product platform used across 31+ states: a microservice mesh, a DSL-to-C# code generator,
+      durable workflows, and a production LLM agent platform. On the side I build open-source tools for
+      AI coding agents: maps of how services connect, traces agents can read, and ways to measure what agent work really costs.
     </p>
-    <ul class="links">
-      <li><a href="/resume/">Resume</a></li>
+    <ul class="links reveal reveal-3">
+      <li><a class="primary" href="/resume/">View resume →</a></li>
       {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+    <ul class="stats reveal reveal-4" aria-label="At a glance">
+      {stats.map(([n, label]) => <li><strong>{n}</strong><span>{label}</span></li>)}
     </ul>
   </section>
 
   <div class="section-head">
-    <h2>Featured projects</h2>
+    <div>
+      <span class="eyebrow">Open source</span>
+      <h2>Featured projects</h2>
+    </div>
     <a href="/projects/">All projects →</a>
   </div>
   <div class="cards">
@@ -44,7 +55,10 @@ const links = [
   </div>
 
   <div class="section-head">
-    <h2>Recent posts</h2>
+    <div>
+      <span class="eyebrow">Writing</span>
+      <h2>Recent posts</h2>
+    </div>
     <a href="/blog/">All posts →</a>
   </div>
   <PostList entries={recent} empty="Blog posts will appear here." />
