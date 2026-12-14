@@ -50,6 +50,7 @@ export const projects: Project[] = [
     description:
       'A personal AI journal assistant that remembers your entries, skills, education and experience, and answers questions about your life.',
     repo: gh('fibo-ai'),
+    featured: true,
     tags: ['Swift', 'iOS', 'AI'],
   },
   {
