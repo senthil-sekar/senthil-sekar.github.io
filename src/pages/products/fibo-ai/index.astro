@@ -1,0 +1,93 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+
+<Base
+  title="Fibo AI"
+  description="Fibo AI is a personal AI assistant that runs on your iPhone. Local-first journal, memory, documents, goals and tasks, with the AI model on your device. No account needed."
+>
+  <header class="page-head">
+    <span class="eyebrow">Product · iOS</span>
+    <h1>Fibo AI</h1>
+    <p>
+      A friendly personal assistant. A memory that stays with you.
+      Fibo helps you capture your thoughts, remember what matters, and turn
+      conversation into action — without a hosted backend.
+    </p>
+    <ul class="links">
+      <li><a class="primary" href="mailto:fibo.ai.app.support@gmail.com">Join the TestFlight beta →</a></li>
+      <li><a href="/products/fibo-ai/privacy/">Privacy policy</a></li>
+      <li><a href="/products/fibo-ai/support/">Support</a></li>
+    </ul>
+  </header>
+
+  <div class="prose" style="margin-left:0">
+    <p>
+      <strong>TestFlight is coming soon.</strong> Fibo works with no account and no sign-in.
+      Before your first chat, you download an AI model to your phone — the small one is
+      about 0.7 GB, the recommended one about 1.8 GB. Please use Wi-Fi.
+      Fibo is best on iPhone 15 Pro or newer, because the AI runs on your phone
+      and replies take some seconds.
+    </p>
+
+    <h2>Your AI, on your phone</h2>
+    <p>
+      The AI model runs on your device with MLX. With <strong>Strict Local</strong> enabled —
+      it is on by default — inference, retrieval, and personal data processing stay on
+      your phone. After the model download, local generation works offline.
+      There is no server collecting your chats, no ads, and no tracking.
+    </p>
+    <p>
+      Start with a conversation. Add a skill, record a journal entry, ask about a
+      document, or plan your next task. Fibo previews proposed changes before saving
+      them, and you can inspect the sources behind grounded answers.
+    </p>
+
+    <h2>What Fibo can do</h2>
+    <ul>
+      <li><strong>Chat first.</strong> One saved, continuous conversation. Create, find, update, and remove supported local records through chat, with confirmation before anything is saved.</li>
+      <li><strong>Personal memory.</strong> Save facts and response-style preferences, see their sources, and correct or forget them at any time.</li>
+      <li><strong>Journal and profile.</strong> Capture entries with categories, tags, and mood. Keep skills, education, experience, projects, and achievements together.</li>
+      <li><strong>Documents.</strong> Import files and photos. Text is extracted on your phone, including OCR for scanned PDFs. Ask questions using selected attachments as sources, with citations.</li>
+      <li><strong>Today, reminders, and tasks.</strong> Ask Fibo to schedule a reminder, confirm the time in chat, and review what is due in the Today view. Calendar and reminder exports get a separate review screen.</li>
+      <li><strong>Voice.</strong> Dictate a longer draft and listen to replies aloud. Dictation requires on-device speech recognition support.</li>
+      <li><strong>Saved outputs and workflows.</strong> Keep editable summaries, checklists, and reply drafts, and reuse source-based prompts.</li>
+      <li><strong>Companions.</strong> Choose a Fibo avatar that feels right — Drift, Spirit, Kitsune, Nano, Sage, Sprout, or Ember. Every avatar is the same Fibo underneath, with the same tools and the same conversation.</li>
+    </ul>
+
+    <h2>Optional connections, only if you turn them on</h2>
+    <p>
+      Fibo works fully with no sign-in. Some features are optional and send data out
+      only when you use them, and only when Strict Local is off:
+    </p>
+    <ul>
+      <li><strong>Gmail and Google Drive (read-only).</strong> Search connected accounts on demand and ask questions about your mail and files. Fibo cannot send email or change your files.</li>
+      <li><strong>Web search.</strong> When your local records are not enough, Fibo can look things up with free Wikipedia and DuckDuckGo lookups, or Tavily with your own free key. Only the generated search query is sent — not your conversation or personal records.</li>
+      <li><strong>Model download.</strong> Models come from Hugging Face. Your chats are not sent.</li>
+    </ul>
+
+    <h2>Privacy first</h2>
+    <ul>
+      <li>Your chats, journal, memories, and documents stay on your phone, stored locally with SwiftData.</li>
+      <li>Strict Local blocks web search and connected-service requests. Model generation always runs on your device.</li>
+      <li>App lock with Face ID, notification-preview controls, and encrypted backup and restore with a portable recovery key.</li>
+      <li>No ads. No tracking. We do not sell your data.</li>
+    </ul>
+    <p>Read the full <a href="/products/fibo-ai/privacy/">privacy policy</a>.</p>
+
+    <h2>Built with</h2>
+    <p>
+      SwiftUI and SwiftData for the app, MLX for on-device model inference on the
+      phone's GPU, Vision and PDFKit for local document text extraction, and
+      CryptoKit for encrypted recovery. No Python, no Docker, and no backend server
+      are required to run Fibo.
+    </p>
+
+    <h2>Get Fibo</h2>
+    <p>
+      Fibo is getting ready for TestFlight. To join the beta or ask a question,
+      email <a href="mailto:fibo.ai.app.support@gmail.com">fibo.ai.app.support@gmail.com</a>.
+      For help, see the <a href="/products/fibo-ai/support/">support page</a>.
+    </p>
+  </div>
+</Base>
